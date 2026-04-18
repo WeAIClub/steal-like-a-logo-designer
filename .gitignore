@@ -1,0 +1,27 @@
+# Downloaded raw videos / intermediate assets
+*.mp4
+*.mov
+*.avi
+*.mkv
+downloads/
+tmp/
+.cache/
+
+# Generated logos / working files
+output/
+*.psd
+*.ai
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python / Node（as needed）
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.local
