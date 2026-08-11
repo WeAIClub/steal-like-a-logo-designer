@@ -1,0 +1,4 @@
+interface:
+  display_name: "Steal Like a Logo Designer"
+  short_description: "Turn reference methods into original logos"
+  default_prompt: "Use $steal-like-a-logo-designer to turn these references and brand notes into original logo directions."

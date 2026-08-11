@@ -1,6 +1,6 @@
 ---
 name: steal-like-a-logo-designer
-description: 从抖音 logo 设计视频偷师设计手法，结合品牌背景，生成专属 logo。适用于：品牌方/自媒体想做 logo、设计师找灵感、学习 logo 设计思路。
+description: 从用户提供的抖音 logo 设计视频关键帧或方法 JSON 中提炼可迁移的设计手法，结合品牌背景生成不抄袭的专属 logo。用户要做 logo、从参考案例学设计思路、生成 logo 提示词或迭代品牌图形时使用。
 ---
 
 # steal-like-a-logo-designer
@@ -42,9 +42,9 @@ description: 从抖音 logo 设计视频偷师设计手法，结合品牌背景�
 
 如果不匹配，挑出**最适配**的 2-3 个手法组合使用，而不是生搬硬套。
 
-### Step 3：生成 nano-banana 提示词
+### Step 3：生成图像提示词
 
-输出一个结构化的 nano-banana 提示词，包含：
+输出一个与当前图像生成工具无关的结构化提示词，包含：
 
 ```
 Subject: A minimalist logo for [brand name], a [brand description]
@@ -57,11 +57,11 @@ Format: square, vector-friendly, clean background, high resolution
 Mood: [情绪词]
 ```
 
-### Step 4：调用 nano-banana 生成
+### Step 4：调用当前可用的图像生成工具
 
-调用 nano-banana API（或让用户贴到 nano-banana 里）生成 logo。
+在 Codex 中直接调用当前可用的图像生成工具。如果用户明确指定 nano-banana 或其他生成器，再输出适配该工具的提示词。
 
-建议一次生成 **3-4 个变体**，让用户挑。
+建议先生成 **3 个方向明确的变体**，让用户挑中一个设计语言后再细化。
 
 ### Step 5：迭代
 
@@ -73,8 +73,4 @@ Mood: [情绪词]
 - **品牌匹配优先于手法酷炫**：一个平平的但贴合品牌的 logo，胜过一个炫酷但跑偏的 logo。
 - **先问清楚再动手**：品牌背景不清楚时，主动追问 2-3 个关键问题（如行业、目标用户、调性）。
 - **一次只聚焦一个设计语言**：不要把 3 种以上手法硬塞在一个 logo 里。
-
-## 参考资料
-
-- `examples/` 目录下有完整的案例（品牌背景 → 参考素材 → 提示词 → 产出）
-- `prompts/` 目录下有可复用的提示词片段（常用风格、行业模板）
+- **先交付可编辑的方案说明**：给出设计逻辑、色值、字体方向和生成提示词，不要只丢一张图。
