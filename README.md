@@ -24,9 +24,9 @@ This skill lets an AI agent **learn from those videos** and apply the same desig
         ↓
 输入品牌名称与背景
         ↓
-Agent 生成 nano-banana 提示词
+        Agent 生成结构化图像提示词
         ↓
-nano-banana 生成 logo
+当前图像生成工具产出 logo
 ```
 
 ### 方法二（次选 / Good）
@@ -38,24 +38,32 @@ Gemini 抽取设计手法 → JSON
         ↓
 输入 JSON + 品牌名称与背景
         ↓
-Agent 生成 nano-banana 提示词
+        Agent 生成结构化图像提示词
         ↓
-nano-banana 生成 logo
+当前图像生成工具产出 logo
 ```
 
 ## 📦 Skill 内容 · What's Inside
 
 - `SKILL.md` —— 给 AI Agent 读取的主指令文件
-- `examples/` —— 示例（品牌背景 → 提示词 → logo 产出）
-- `prompts/` —— 可复用的提示词片段
+- `agents/openai.yaml` —— Codex 的展示名称和默认调用语
+- `scripts/setup_new_mac.sh` —— 安装 Codex / Claude Code 软链
 
-## 🚀 使用方式 · Usage
+## 🚀 安装与使用 · Install & Usage
 
-把这个仓库作为 Skill 加载到你用的 AI Agent 里（Claude Code / Cursor / 其他），然后告诉它：
+```bash
+mkdir -p ~/Documents/Projects
+git clone https://github.com/WeAIClub/steal-like-a-logo-designer ~/Documents/Projects/steal-like-a-logo-designer
+bash ~/Documents/Projects/steal-like-a-logo-designer/scripts/setup_new_mac.sh
+```
+
+脚本会让 Codex 的 `~/.agents/skills/` 和 Claude Code 的 `~/.claude/skills/` 指向同一份 checkout。重启 Agent 后告诉它：
 
 > 用 steal-like-a-logo-designer 帮我设计一个 logo，品牌叫 XXX，背景是……
 
 Agent 会读取 `SKILL.md` 按流程执行。
+
+此 Skill 不含密钥或私密数据，新 Mac 无需隔空投送其他文件。
 
 ## 📜 License
 
